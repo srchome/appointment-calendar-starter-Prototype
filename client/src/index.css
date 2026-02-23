@@ -1,0 +1,165 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------
+   🌈  Base App Styling
+------------------------------------------------------------ */
+body {
+  @apply bg-gradient-to-br from-indigo-50 to-blue-50 text-gray-800;
+  font-family: 'Inter', sans-serif;
+}
+
+/* ------------------------------------------------------------
+   🗓️  FullCalendar Custom Styling
+------------------------------------------------------------ */
+
+/* Calendar container spacing */
+.fc {
+  @apply bg-white rounded-2xl shadow-lg overflow-hidden;
+}
+
+/* Toolbar header */
+.fc-toolbar-title {
+  @apply text-xl font-semibold text-indigo-700;
+}
+
+.fc-button {
+  @apply bg-indigo-500 text-white rounded-md shadow-sm hover:bg-indigo-600 border-0 transition-colors;
+}
+
+.fc-button-active {
+  @apply bg-indigo-700;
+}
+
+/* Time grid slots */
+.fc-timegrid-slot-label {
+  @apply text-gray-600 font-medium text-sm;
+}
+
+/* Events inside calendar */
+.fc-event {
+  border-radius: 8px !important;
+  padding: 4px 6px !important;
+  border: none !important;
+  color: white !important;
+  font-weight: 600 !important;
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+.fc-event:hover {
+  opacity: 0.9;
+}
+
+/* Ensure event title wraps properly */
+.fc-event-title {
+  white-space: normal !important;
+  line-height: 1.2 !important;
+}
+
+/* Background (for past overlay) */
+.fc-bg-event {
+  pointer-events: none !important;
+  opacity: 0.35 !important;
+}
+
+/* Today highlight */
+.fc-day-today {
+  background-color: #eef2ff !important;
+}
+
+/* Grid lines & slot borders */
+.fc-timegrid-slot {
+  border-color: #e5e7eb !important;
+}
+
+/* ------------------------------------------------------------
+   💬  Tooltip Styling (via tippy.js)
+------------------------------------------------------------ */
+.tippy-box[data-theme~='light-border'] {
+  background-color: #fff;
+  color: #1f2937;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  border-radius: 8px;
+  font-size: 0.85rem;
+  padding: 4px 6px;
+}
+
+.tippy-box[data-theme~='light-border'][data-placement^='top'] > .tippy-arrow::before {
+  border-top-color: #e5e7eb;
+}
+
+/* ------------------------------------------------------------
+   🕒  Legend Styling
+------------------------------------------------------------ */
+.legend-item {
+  @apply flex items-center space-x-2 text-gray-700 text-sm font-medium;
+}
+
+.legend-dot {
+  @apply w-4 h-4 rounded;
+}
+
+/* ------------------------------------------------------------
+   ✨  Modal (Optional general style)
+------------------------------------------------------------ */
+.modal-overlay {
+  @apply fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50;
+}
+
+.modal-content {
+  @apply bg-white rounded-2xl p-6 w-full max-w-md shadow-xl;
+}
+
+/* Remove green outline when selecting */
+.fc-highlight {
+  background-color: rgba(34, 197, 94, 0.2) !important;
+  border: none !important;
+}
+
+@keyframes pulse-glow {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.6);
+  }
+  70% {
+    transform: scale(1.1);
+    box-shadow: 0 0 0 20px rgba(239, 68, 68, 0);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+  }
+}
+
+/* Prevent calendar text duplication under modal overlay */
+.fc {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+.react-datepicker-popper {
+  z-index: 9999 !important;
+}
+
+/* Prevent header duplication or ghosting when modal opens */
+.fc-header-toolbar {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+.fc-scrollgrid {
+  isolation: isolate;
+}
+/* Make weekday and date appear stacked neatly */
+/* Stack weekday and date neatly in header cells */
+.fc-col-header-cell-cushion {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  line-height: 1.1 !important;
+  white-space: normal !important;
+}
